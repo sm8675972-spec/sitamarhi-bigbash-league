@@ -170,9 +170,10 @@ footer{text-align:center;color:#d7e6f6;padding:20px}
 <h3>Scan & Pay</h3>
 
 <img
-  src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/WhatsApp%20Image%202026-12-01%20at%2010.37.13%20PM.jpeg"
-  alt="PhonePe Payment QR"
-  style="width:220px;max-width:100%;display:block;margin:12px auto;border-radius:10px;"
+id="paymentQR"
+src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/WhatsApp%20Image%202026-12-01%20at%2011.11.46%20PM.jpeg"
+alt="₹499 Payment QR"
+style="width:220px;max-width:100%;display:block;margin:12px auto;border-radius:10px;"
 >
 
 <p>Scan this PhonePe QR Code to Pay</p>
@@ -222,10 +223,22 @@ current=n;
 window.scrollTo(0,0);
 }
 function choosePlan(){
-let v=document.querySelector('input[name="plan"]:checked').value;
-document.getElementById('p499').classList.toggle('selected',v==='499');
-document.getElementById('p899').classList.toggle('selected',v==='899');
-document.getElementById('amount').textContent='₹'+v;
+  let v = document.querySelector('input[name="plan"]:checked').value;
+
+  document.getElementById('p499').classList.toggle('selected',v==='499');
+  document.getElementById('p899').classList.toggle('selected',v==='899');
+
+  document.getElementById('amount').textContent='₹'+v;
+
+  let qr = document.getElementById('paymentQR');
+
+  if(v === '499'){
+    qr.src = 'https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/WhatsApp%20Image%202026-12-01%20at%2011.11.46%20PM.jpeg';
+    qr.alt = '₹499 Payment QR';
+  } else {
+    qr.src = 'https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/WhatsApp%20Image%202026-12-01%20at%2011.11.22%20PM.jpeg';
+    qr.alt = '₹899 Payment QR';
+  }
 }
 function checkPhoto(){
 let f=document.getElementById('photo').files[0];
