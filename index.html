@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitamarhi Bigbash League | Hanzala Sports</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#061c35;color:#17233b}
+header{background:linear-gradient(120deg,#06254c,#087c39);color:white;text-align:center;padding:25px 12px}
+header h1{font-size:clamp(25px,5vw,42px);margin:8px}
+header p{margin:5px;color:#d9ffdc;font-weight:bold}
+.trophy{font-size:48px}
+.wrap{max-width:760px;margin:22px auto;padding:12px}
+.card{background:white;border-radius:18px;padding:22px;box-shadow:0 8px 30px #0005}
+h2{margin-top:0;color:#075b2b}
+.step{display:none}
+.step.active{display:block}
+.bar{display:flex;gap:5px;margin:15px 0 25px}
+.bar span{height:7px;background:#d8e4df;border-radius:10px;flex:1}
+.bar span.done{background:#078b35}
+label{display:block;font-weight:bold;margin:15px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #bbc9d5;border-radius:9px;font-size:15px;background:white}
+button{border:0;border-radius:30px;padding:13px 22px;font-size:16px;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(90deg,#078b25,#00bd37);color:white;width:100%;margin-top:20px}
+.secondary{background:#e8eef4;color:#17324b}
+.notice{background:#fff8df;border:1px solid #e9d58b;padding:14px;border-radius:10px;line-height:1.6}
+.plan{border:2px solid #d5e2da;padding:17px;border-radius:12px;margin:12px 0;cursor:pointer}
+.plan.selected{border-color:#078b35;background:#eaffed}
+.plan input{width:auto}
+.price{font-size:27px;color:#087b30;font-weight:bold}
+small{color:#657386}
+.actions{display:flex;gap:10px}
+.actions button{flex:1}
+#qr{border:2px dashed #9eafba;padding:24px;text-align:center;border-radius:12px;margin:18px 0}
+#qr img{width:190px;height:190px;object-fit:contain}
+.status{padding:16px;border-radius:10px;background:#fff3d7;color:#8a5900;text-align:center;font-weight:bold}
+footer{text-align:center;color:#d7e6f6;padding:20px}
+@media(max-width:500px){.card{padding:16px}.wrap{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<div class="trophy">🏆</div>
+<p>HANZALA SPORTS PRESENTS</p>
+<h1>SITAMARHI BIGBASH LEAGUE</h1>
+<p>🏏 PLAYER REGISTRATION PORTAL 🏏</p>
+</header>
+
+<div class="wrap">
+<div class="card">
+<h2 id="heading">Welcome to Bigbash League</h2>
+<div class="bar" id="progress">
+<span class="done"></span><span></span><span></span>
+<span></span><span></span><span></span><span></span>
+</div>
+
+<!-- HOME -->
+<section class="step active" id="s1">
+<h2>🏏 Welcome Players!</h2>
+<p>Register yourself for Sitamarhi Bigbash League.</p>
+<div style="background:#092e51;color:white;padding:25px;border-radius:14px;text-align:center">
+<h2 style="color:#fff">SITAMARHI<br>BIGBASH LEAGUE</h2>
+<p>Hanzala Sports Presents</p>
+<div style="font-size:55px">🏆 🏏</div>
+</div>
+<button class="primary" onclick="go(2)">👤 Player Registration →</button>
+</section>
+
+<!-- RULES -->
+<section class="step" id="s2">
+<h2>⚠️ महत्वपूर्ण सूचना एवं आवश्यक चेतावनी</h2>
+<div class="notice">
+<p>कृपया रजिस्ट्रेशन फॉर्म भरने से पहले निम्नलिखित नियमों को ध्यानपूर्वक पढ़ लें।</p>
+<p>✓ यदि नीलामी (Auction) के दौरान किसी टीम द्वारा आपकी खरीदारी की जाती है, तो आपको उस टीम की ओर से पूरे टूर्नामेंट की अवधि के दौरान उपलब्ध रहना अनिवार्य होगा।</p>
+<p>✓ यदि टीम द्वारा चुने जाने के बाद आप बिना किसी उचित कारण के टूर्नामेंट में शामिल नहीं होते हैं, तो इसकी जिम्मेदारी आपकी होगी।</p>
+<p>✓ नियमों का उल्लंघन करने पर आयोजक समिति आवश्यक कार्रवाई कर सकती है।</p>
+<p>✓ सभी नियमों और शर्तों को समझने के बाद ही रजिस्ट्रेशन फॉर्म भरें।</p>
+<p style="text-align:center"><b>धन्यवाद!<br>Sitamarhi Bigbash League<br>Organizing Committee</b></p>
+</div>
+<label><input type="checkbox" id="agree" style="width:auto"> मैंने उपरोक्त सभी नियमों एवं शर्तों को पढ़कर समझ लिया है और उनसे सहमत हूँ।</label>
+<button class="primary" onclick="if(document.getElementById('agree').checked)go(3);else alert('कृपया नियम स्वीकार करें')">Continue →</button>
+</section>
+
+<!-- PLAN -->
+<section class="step" id="s3">
+<h2>Registration Option चुनें</h2>
+<label class="plan selected" id="p499">
+<input type="radio" name="plan" value="499" checked onchange="choosePlan()">
+<span class="price">₹499</span><br><b>With Trial Auction</b>
+</label>
+<label class="plan" id="p899">
+<input type="radio" name="plan" value="899" onchange="choosePlan()">
+<span class="price">₹899</span><br><b>Without Trial Direct Auction</b>
+</label>
+<button class="primary" onclick="go(4)">Continue →</button>
+</section>
+
+<!-- PLAYER DETAILS -->
+<section class="step" id="s4">
+<h2>👤 Player Details</h2>
+<form id="playerForm">
+<label>Player Name *</label>
+<input id="name" required placeholder="Enter Player Name">
+<label>Mobile Number *</label>
+<input id="mobile" required type="tel" pattern="[0-9]{10}" placeholder="10 Digit Mobile Number">
+<label>WhatsApp Number *</label>
+<input id="whatsapp" required type="tel" pattern="[0-9]{10}" placeholder="10 Digit WhatsApp Number">
+<label>Age *</label>
+<input id="age" required type="number" min="10" max="80" placeholder="Enter Age">
+<label>City / District *</label>
+<select id="district" required>
+<option value="">Select City / District</option>
+<option>SITAMARHI</option>
+<option>MADHUBANI</option>
+<option>SHEOHAR</option>
+<option>DARBHANGA</option>
+<option>SARLAHI (NEPAL)</option>
+<option>DHANUSHA (NEPAL)</option>
+<option>MAHOTTARI (NEPAL)</option>
+<option>RAUTAHAT (NEPAL)</option>
+<option>PARSA (NEPAL)</option>
+<option>BARA (NEPAL)</option>
+</select>
+<label>Playing Role *</label>
+<select id="role" required>
+<option value="">Select Playing Role</option>
+<option>Batsman</option>
+<option>Bowler</option>
+<option>All-Rounder</option>
+<option>Wicket Keeper</option>
+<option>Wicket Keeper Batsman</option>
+<option>Opening Batsman</option>
+<option>Middle Order Batsman</option>
+<option>Fast Bowler</option>
+<option>Medium Pace Bowler</option>
+<option>Spin Bowler</option>
+<option>Leg Spinner</option>
+<option>Off Spinner</option>
+<option>Left Arm Spinner</option>
+</select>
+<label>Playing Experience *</label>
+<select id="experience" required>
+<option value="">Select Experience</option>
+<option>Beginner</option>
+<option>1-2 Years</option>
+<option>3-5 Years</option>
+<option>5-10 Years</option>
+<option>10+ Years</option>
+</select>
+<button type="button" class="primary" onclick="if(document.getElementById('playerForm').reportValidity())go(5)">Continue →</button>
+</form>
+</section>
+
+<!-- PHOTO -->
+<section class="step" id="s5">
+<h2>📷 Upload Your Photo</h2>
+<label>Upload Player Photo *</label>
+<input type="file" id="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+<p><small>JPG, JPEG, PNG (Maximum 10 MB)</small></p>
+<button class="primary" onclick="checkPhoto()">Continue →</button>
+</section>
+
+<!-- PAYMENT -->
+<section class="step" id="s6">
+<h2>💳 Registration Payment</h2>
+<p>Selected Registration Fee: <b id="amount">₹499</b></p>
+<div id="qr">
+<h3>Scan & Pay</h3>
+<div style="font-size:85px">▦</div>
+<p>Official Payment QR Code</p>
+<small>Actual payment QR will be configured by Admin.</small>
+</div>
+<label>Enter UTR / Transaction Number *</label>
+<input id="utr" placeholder="Enter Payment UTR Number">
+<button class="primary" onclick="submitRegistration()">Submit Payment Details →</button>
+</section>
+
+<!-- PENDING -->
+<section class="step" id="s7">
+<h2>Registration Submitted</h2>
+<div class="status">⏳ PAYMENT / ADMIN APPROVAL PENDING</div>
+<p>Your details have been entered in this demo screen. The final registration ID will be generated securely by the website database after backend integration.</p>
+<p><b>Note:</b> Registration confirmation will happen only after Admin verifies payment and approves your application.</p>
+</section>
+</div>
+</div>
+<footer>© Hanzala Sports | Sitamarhi Bigbash League</footer>
+
+<script>
+let current=1;
+function go(n){
+document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));
+document.getElementById('s'+n).classList.add('active');
+document.querySelectorAll('#progress span').forEach((x,i)=>x.classList.toggle('done',i<n));
+document.getElementById('heading').textContent=
+n===1?'Welcome to Bigbash League':
+n===2?'Rules & Regulations':
+n===3?'Registration Option':
+n===4?'Player Details':
+n===5?'Upload Your Photo':
+n===6?'Payment':
+'Registration Status';
+current=n;
+window.scrollTo(0,0);
+}
+function choosePlan(){
+let v=document.querySelector('input[name="plan"]:checked').value;
+document.getElementById('p499').classList.toggle('selected',v==='499');
+document.getElementById('p899').classList.toggle('selected',v==='899');
+document.getElementById('amount').textContent='₹'+v;
+}
+function checkPhoto(){
+let f=document.getElementById('photo').files[0];
+if(!f){alert('Please upload player photo');return}
+if(f.size>10*1024*1024){alert('Photo must be maximum 10 MB');return}
+go(6);
+}
+function submitRegistration(){
+let u=document.getElementById('utr').value.trim();
+if(u.length<6){alert('Please enter a valid UTR number');return}
+alert('This is the front-end demo only. Database saving, secure registration ID generation and payment verification will be connected next.');
+go(7);
+}
+</script>
+</body>
+</html>
