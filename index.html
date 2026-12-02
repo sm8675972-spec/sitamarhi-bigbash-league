@@ -42,6 +42,9 @@ footer{text-align:center;color:#d7e6f6;padding:20px}
 </head>
 <body>
 <header>
+  <img class="header-gif"
+src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/amination2/Animated%20Cricket%20Swing%20Storyboard.gif"
+alt="Bigbash Cricket Animation">
 <div class="trophy">🏆</div>
 <p>HANZALA SPORTS PRESENTS</p>
 
@@ -227,7 +230,28 @@ header h1 {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-</style>
+header {
+  position: relative;
+}
+
+.header-gif {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 110px;
+  height: 90px;
+  object-fit: contain;
+  z-index: 5;
+}
+
+@media (max-width: 600px) {
+  .header-gif {
+    width: 65px;
+    height: 60px;
+    left: 5px;
+  }
+}</style>
 
 <div class="sbl-ticker">
   <div class="sbl-track">
