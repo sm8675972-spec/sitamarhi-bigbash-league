@@ -240,27 +240,49 @@ style="width:220px;max-width:100%;display:block;margin:12px auto;border-radius:1
 }
 </style>
 
-<div id="leadershipSlider">
-  <div id="leadershipContent" class="slideIn">
-    <img src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/leadership-photos/WhatsApp%20Image%202026-12-02%20at%201.12.04%20PM%20(1).jpeg" alt="Tanweer Ahmed">
-   <h3>TANWEER AHMED</h3><p>FOUNDER</p>`,
+<div id="leadershipSlider" style="width:300px;height:250px;margin:20px 0 20px 20px;border:2px solid #00e676;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#006b50,#064b78);text-align:center;color:white;">
 
-  `<div style="height:175px;display:flex;align-items:center;justify-content:center;background:#e8f5f5;color:#567;">
-   PHOTO COMING SOON</div>
-   <h3>CO-FOUNDER</h3><p>CO-FOUNDER</p>`
+  <div id="leadershipContent" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.5s;">
+
+    <img src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/leadership-photos/WhatsApp%20Image%202026-12-02%20at%201.12.04%20PM%20(1).jpeg" style="width:184px;height:175px;object-fit:cover;">
+
+    <h3 style="margin:8px 0 2px;">TANWEER AHMED</h3>
+    <p style="color:#ccff00;margin:0;font-weight:bold;">FOUNDER</p>
+
+  </div>
+</div>
+
+<script>
+const leadershipSlides = [
+  `
+    <img src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/leadership-photos/WhatsApp%20Image%202026-12-02%20at%201.12.04%20PM%20(1).jpeg" style="width:184px;height:175px;object-fit:cover;">
+    <h3 style="margin:8px 0 2px;">TANWEER AHMED</h3>
+    <p style="color:#ccff00;margin:0;font-weight:bold;">FOUNDER</p>
+  `,
+  `
+    <div style="height:175px;width:100%;display:flex;align-items:center;justify-content:center;color:#ffffff;font-weight:bold;">
+      CO-FOUNDER PHOTO COMING SOON
+    </div>
+    <h3 style="margin:8px 0 2px;">CO-FOUNDER</h3>
+    <p style="color:#ccff00;margin:0;font-weight:bold;">SITAMARHI BIGBASH LEAGUE</p>
+  `
 ];
 
 let leadershipIndex = 0;
 
-setInterval(function(){
-  leadershipIndex = (leadershipIndex + 1) % leadershipSlides.length;
+setInterval(function() {
   const content = document.getElementById("leadershipContent");
-  content.classList.remove("slideIn");
-  content.innerHTML = leadershipSlides[leadershipIndex];
-  void content.offsetWidth;
-  content.classList.add("slideIn");
+  content.style.opacity = "0";
+
+  setTimeout(function() {
+    leadershipIndex = (leadershipIndex + 1) % leadershipSlides.length;
+    content.innerHTML = leadershipSlides[leadershipIndex];
+    content.style.opacity = "1";
+  }, 500);
+
 }, 3000);
 </script>
+
 
        
 
