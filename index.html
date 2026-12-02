@@ -268,19 +268,28 @@ const leadershipSlides = [
   `
 ];
 
+
 let leadershipIndex = 0;
+const leadershipContent = document.getElementById("leadershipContent");
 
 setInterval(function() {
-  const content = document.getElementById("leadershipContent");
-  content.style.opacity = "0";
+  leadershipContent.style.transition = "transform 0.5s ease";
+  leadershipContent.style.transform = "translateX(-100%)";
 
   setTimeout(function() {
     leadershipIndex = (leadershipIndex + 1) % leadershipSlides.length;
-    content.innerHTML = leadershipSlides[leadershipIndex];
-    content.style.opacity = "1";
-  }, 500);
 
+    leadershipContent.style.transition = "none";
+    leadershipContent.innerHTML = leadershipSlides[leadershipIndex];
+    leadershipContent.style.transform = "translateX(100%)";
+
+    void leadershipContent.offsetWidth;
+
+    leadershipContent.style.transition = "transform 0.5s ease";
+    leadershipContent.style.transform = "translateX(0)";
+  }, 500);
 }, 3000);
+
 </script>
 
 
