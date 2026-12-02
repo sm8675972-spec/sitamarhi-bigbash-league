@@ -44,7 +44,9 @@ footer{text-align:center;color:#d7e6f6;padding:20px}
 <header>
   <img class="header-gif"
 src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/amination2/Animated%20Cricket%20Swing%20Storyboard.gif"
-alt="Bigbash Cricket Animation">
+alt="Bigbash Cricket Animation"><img class="header-gif-right"
+src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/amination2/Sitamarthi%20Big%20Bash%20Fiery%20Logo%20Animation.gif"
+alt="T10 Match Animation">
 <div class="trophy">🏆</div>
 <p>HANZALA SPORTS PRESENTS</p>
 
@@ -164,7 +166,18 @@ header {
   mix-blend-mode: lighten;
   pointer-events: none;
 }
-
+.header-gif-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: clamp(75px, 20vw, 250px);
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  z-index: 5;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
 @media (max-width: 600px) {
   header {
     min-height: 170px;
@@ -178,6 +191,12 @@ header {
     left: 0;
     top: 0;
   }
+  .header-gif-right {
+  width: 105px;
+  height: 150px;
+  right: 0;
+  top: 0;
+}
 }
   }
 </style>
