@@ -200,27 +200,41 @@ style="width:220px;max-width:100%;display:block;margin:12px auto;border-radius:1
 <section class="step" id="leadership" style="display:block;">
   <h2 style="text-align:center;">OUR LEADERSHIP TEAM</h2>
 
-  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px;">
+ 
+<style>
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+</style>
 
-    <!-- FOUNDER -->
-    <div class="card" style="text-align:center;padding:12px;">
+<div style="display:grid;grid-template-columns:1fr;gap:15px;margin-top:20px;">
+
+  <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:center;padding:15px;">
+
+    <!-- CO-FOUNDER LEFT -->
+    <div style="animation:slideInLeft 1.2s ease-out both;">
+      <div style="height:220px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e0f2f1,#dbeafe);border-radius:12px;">
+        <span style="color:#567;">PHOTO COMING SOON</span>
+      </div>
+      <h3>CO-FOUNDER</h3>
+      <b>CO-FOUNDER</b>
+    </div>
+
+    <!-- FOUNDER RIGHT -->
+    <div>
       <img
         src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/leadership-photos/WhatsApp%20Image%202026-12-02%20at%2012.36.23%20PM.jpeg"
         alt="Tanweer Ahmed"
-        style="width:100%;height:220px;object-fit:contain;border-radius:12px;">
+        style="width:100%;height:220px;object-fit:contain;border-radius:12px;"
+      >
       <h3>TANWEER AHMED</h3>
       <b>FOUNDER</b>
     </div>
 
-    <!-- CO-FOUNDER -->
-    <div class="card" style="text-align:center;padding:12px;">
-      <div style="height:220px;display:flex;align-items:center;justify-content:center;background:#eef3f5;border-radius:12px;">
-        <span style="color:#667;">PHOTO COMING SOON</span>
-      </div>
-      <h3>CO-FOUNDER</h3>
-    </div>
-
   </div>
+</div>
+
 </section><footer>© Hanzala Sports | Sitamarhi Bigbash League 2026</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
