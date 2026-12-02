@@ -50,6 +50,65 @@ footer{text-align:center;color:#d7e6f6;padding:20px}
 <p>🏏 PLAYER REGISTRATION PORTAL 🏏</p>
 </header>
 <style>
+/* BIGBASH HEADER ANIMATION */
+header {
+  background-size: 200% 200%;
+  animation: headerGlow 7s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,0.20),
+    transparent
+  );
+  animation: lightSweep 5s linear infinite;
+  pointer-events: none;
+}
+
+header > * {
+  position: relative;
+  z-index: 1;
+}
+
+header .trophy {
+  animation: trophyFloat 2s ease-in-out infinite;
+}
+
+header h1 {
+  animation: goldGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes headerGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes lightSweep {
+  0% { left: -100%; }
+  100% { left: 150%; }
+}
+
+@keyframes trophyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes goldGlow {
+  from { text-shadow: 0 0 3px #FFD700; }
+  to { text-shadow: 0 0 14px #FFD700, 0 0 22px #FF9900; }
+}
+
 .sbl-ticker {
   width: 100%;
   overflow: hidden;
