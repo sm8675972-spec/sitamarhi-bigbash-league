@@ -573,11 +573,64 @@ if(!f){alert('Please upload player photo');return}
 if(f.size>10*1024*1024){alert('Photo must be maximum 10 MB');return}
 go(6);
 }
-function submitRegistration(){
-let u=document.getElementById('utr').value.trim();
-if(u.length<6){alert('Please enter a valid UTR number');return}
-alert('This is the front-end demo only. Database saving, secure registration ID generation and payment verification will be connected next.');
-go(7);
+async function submitRegistration() {
+  const btn = document.querySelector('#s6 button.primary');
+  const utr = document.getElementById('utr').value.trim();
+  const photo = document.getElementById('photo').files[0];
+  const plan = document.querySelector('input[name="plan"]:checked');
+
+  if (!utr || utr.length < 6) {
+    alert('Please enter a valid UTR number');
+    return;
+  }
+
+  if (!photo) {
+    alert('Please upload player photo');
+    return;
+  }
+
+  if (!plan) {
+    alert('Please select registration plan');
+    return;
+  }
+
+  try {
+    if (btn) btn.disabled = true;
+
+    const path = 'pending/' + Date.now() + '_' + photo.name;
+
+    const { error: uploadError } = await db.storage
+      .from('player-photos')
+      .upload(path, photo);
+
+    if (uploadError) throw uploadError;
+
+    const { data, error } = await db.rpc('submit_player_registration', {
+      p_player_name: document.getElementById('name').value.trim(),
+      p_mobile_number: document.getElementById('mobile').value.trim(),
+      p_whatsapp_number: document.getElementById('whatsapp').value.trim(),
+      p_age: Number(document.getElementById('age').value),
+      p_district: document.getElementById('district').value,
+      p_playing_role: document.getElementById('role').value,
+      p_playing_experience: document.getElementById('experience').value,
+      p_registration_plan: Number(plan.value),
+      p_utr_number: utr,
+      p_photo_path: path
+    });
+
+    if (error) throw error;
+
+    alert('Registration successful! Your Registration ID: ' + data[0].registration_id);
+
+    go(7);
+
+  } catch (error) {
+    alert('Registration Error: ' + error.message);
+    console.error(error);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
 }
 </script>
 </body>
