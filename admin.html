@@ -99,6 +99,12 @@ if(file) photo=file.signedUrl;
    btn.textContent='Approve';
    btn.onclick=()=>approvePlayer(p.id,btn);
    action.appendChild(btn);
+    const rejectBtn=document.createElement('button');
+rejectBtn.textContent='Reject';
+rejectBtn.style.background='red';
+rejectBtn.style.marginLeft='6px';
+rejectBtn.onclick=()=>rejectPlayer(p.id,rejectBtn);
+action.appendChild(rejectBtn);
   }
   tr.appendChild(action);
   tbody.appendChild(tr);
@@ -120,7 +126,24 @@ async function approvePlayer(id,btn){
  alert('Player approved successfully. SMS integration abhi pending hai.');
  loadPlayers();
 }
+async function rejectPlayer(id,btn){
+  if(!confirm('Kya aap is player ko Reject karna chahte hain?')) return;
 
+  btn.disabled=true;
+
+  const {error}=await db.from('players').update({
+    approval_status:'REJECTED'
+  }).eq('id',id);
+
+  if(error){
+    alert('Reject Error: '+error.message);
+    btn.disabled=false;
+    return;
+  }
+
+  alert('Player Rejected Successfully!');
+  loadPlayers();
+}
 document.querySelector('h1').style.display='none';
 document.querySelector('h2').style.display='none';
 document.getElementById('message').style.display='none';
