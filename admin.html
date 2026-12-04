@@ -31,7 +31,11 @@ button{padding:9px 14px;border:0;border-radius:6px;background:green;color:white;
 <h2>ADMIN PANEL - PLAYER REGISTRATION</h2>
 
 <div id="message">Loading players...</div>
-
+<div style="margin:15px 0;text-align:right;">
+  <button onclick="downloadAllPlayersPDF()" style="background:#d4a017;color:white;padding:12px 20px;border:0;border-radius:6px;font-weight:bold;">
+    Download All Players PDF
+  </button>
+</div>
 <table>
 <thead>
 <tr>
@@ -150,6 +154,76 @@ async function adminLogin(){
 
  loadPlayers();
 }
+async function downloadAllPlayersPDF(){
+  const {data:players,error}=await db
+    .from('players')
+    .select('*')
+    .order('created_at',{ascending:true});
+
+  if(error){
+    alert('Players load error: '+error.message);
+    return;
+  }
+
+  const rows=await Promise.all(players.map(async p=>{
+    let photo='';
+    if(p.photo_url){
+      const {data:file}=await db.storage
+        .from('player-photos')
+        .createSignedUrl(p.photo_url,3600);
+      if(file) photo=file.signedUrl;
+    }
+
+    return `
+      <div class="player">
+        ${photo ? `<img src="${photo}">` : '<p>No Photo</p>'}
+        <h2>${p.player_name || ''}</h2>
+        <p><b>Registration ID:</b> ${p.registration_id || ''}</p>
+        <p><b>Mobile:</b> ${p.mobile_number || ''}</p>
+        <p><b>WhatsApp:</b> ${p.whatsapp_number || ''}</p>
+        <p><b>Age:</b> ${p.age || ''}</p>
+        <p><b>District:</b> ${p.district || ''}</p>
+        <p><b>Role:</b> ${p.playing_role || ''}</p>
+        <p><b>Experience:</b> ${p.playing_experience || ''}</p>
+        <p><b>Plan:</b> ₹${p.registration_plan || ''}</p>
+        <p><b>UTR:</b> ${p.utr_number || ''}</p>
+        <p><b>Payment:</b> ${p.payment_status || ''}</p>
+        <p><b>Approval:</b> ${p.approval_status || ''}</p>
+      </div>`;
+  }));
+
+  const win=window.open('','_blank');
+  if(!win){
+    alert('Please allow popups for this website.');
+    return;
+  }
+
+  win.document.write(`
+    <html>
+    <head>
+      <title>All Players - Sitamarhi Bigbash League</title>
+      <style>
+        body{font-family:Arial;padding:20px;color:#111}
+        h1{text-align:center}
+        .player{border:1px solid #999;padding:15px;
+          margin:15px 0;page-break-inside:avoid}
+        img{width:110px;height:110px;object-fit:cover}
+        p{margin:6px 0}
+        @media print{button{display:none}}
+      </style>
+    </head>
+    <body>
+      <h1>SITAMARHI BIGBASH LEAGUE</h1>
+      <h2>Total Players: ${players.length}</h2>
+      ${rows.join('')}
+      <script>
+        window.onload=()=>window.print();
+      <\/script>
+    </body>
+    </html>
+  `);
+  win.document.close();
+}  
 </script>
 </body>
 </html>
