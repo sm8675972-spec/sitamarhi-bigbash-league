@@ -36,6 +36,17 @@ button{padding:9px 14px;border:0;border-radius:6px;background:green;color:white;
     Download All Players PDF
   </button>
 </div>
+ <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin:20px 0;">
+  <div style="background:#087b35;color:white;padding:15px 25px;border-radius:10px;font-weight:bold;">
+    APPROVED: <span id="approvedCount">0</span>
+  </div>
+  <div style="background:orange;color:white;padding:15px 25px;border-radius:10px;font-weight:bold;">
+    PENDING: <span id="pendingCount">0</span>
+  </div>
+  <div style="background:#dc2626;color:white;padding:15px 25px;border-radius:10px;font-weight:bold;">
+    REJECTED: <span id="rejectedCount">0</span>
+  </div>
+</div> 
 <table>
 <thead>
 <tr>
@@ -64,11 +75,14 @@ const SUPABASE_KEY = "sb_publishable_WCsD157BzK-apDxA99iW6A_2IV1eek3";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 async function loadPlayers(){
- const {data,error}=await db.from('players').select('*').order('created_at',{ascending:false});
+ const {data,error}=await db.from('players').select('*').order('created_at',{ascending:true});
  if(error){
   document.getElementById('message').textContent='Error: '+error.message;
   return;
  }
+  document.getElementById('approvedCount').textContent = data.filter(p => p.approval_status === 'APPROVED').length;
+document.getElementById('pendingCount').textContent = data.filter(p => p.approval_status === 'PENDING').length;
+document.getElementById('rejectedCount').textContent = data.filter(p => p.approval_status === 'REJECTED').length;
  document.getElementById('message').textContent='Total Players: '+data.length;
  const tbody=document.getElementById('players');
  tbody.innerHTML='';
