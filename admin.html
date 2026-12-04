@@ -94,6 +94,12 @@ if(file) photo=file.signedUrl;
   const action=document.createElement('td');
   if(p.approval_status==='APPROVED'){
    action.textContent='Approved';
+    const pendingBtn = document.createElement('button');
+pendingBtn.textContent = 'Pending';
+pendingBtn.style.background = 'orange';
+pendingBtn.style.marginLeft = '6px';
+pendingBtn.onclick = () => pendingPlayer(p.id, pendingBtn);
+action.appendChild(pendingBtn);
   }else{
    const btn=document.createElement('button');
    btn.textContent='Approve';
