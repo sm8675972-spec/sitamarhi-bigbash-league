@@ -105,6 +105,12 @@ rejectBtn.style.background='red';
 rejectBtn.style.marginLeft='6px';
 rejectBtn.onclick=()=>rejectPlayer(p.id,rejectBtn);
 action.appendChild(rejectBtn);
+ const pendingBtn = document.createElement('button');
+pendingBtn.textContent = 'Pending';
+pendingBtn.style.background = 'orange';
+pendingBtn.style.marginLeft = '6px';
+pendingBtn.onclick = () => pendingPlayer(p.id, pendingBtn);
+action.appendChild(pendingBtn);   
   }
   tr.appendChild(action);
   tbody.appendChild(tr);
@@ -142,6 +148,24 @@ async function rejectPlayer(id,btn){
   }
 
   alert('Player Rejected Successfully!');
+  loadPlayers();
+}
+  async function pendingPlayer(id, btn){
+  if(!confirm('Player ko wapas Pending karna hai?')) return;
+  btn.disabled = true;
+
+  const {error} = await db.from('players').update({
+    approval_status: 'PENDING',
+    approved_at: null
+  }).eq('id', id);
+
+  if(error){
+    alert('Pending Error: ' + error.message);
+    btn.disabled = false;
+    return;
+  }
+
+  alert('Player status Pending ho gaya!');
   loadPlayers();
 }
 document.querySelector('h1').style.display='none';
