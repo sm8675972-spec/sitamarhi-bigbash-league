@@ -429,13 +429,56 @@ style="width:220px;max-width:100%;display:block;margin:12px auto;border-radius:1
 <button class="primary" onclick="submitRegistration()">Submit Payment Details →</button>
 <button type="button" class="secondary" onclick="go(5)">← Back</button></section>
 
-<!-- PENDING -->
+
+<!-- REGISTRATION STATUS -->
 <section class="step" id="s7">
-<h2>Registration Submitted</h2>
-<div class="status">⏳ PAYMENT / ADMIN APPROVAL PENDING</div>
-<p>Your details have been entered in this demo screen. The final registration ID will be generated securely by the website database after backend integration.</p>
-<p><b>Note:</b> Registration confirmation will happen only after Admin verifies payment and approves your application.</p>
+  <h2>Registration Submitted Successfully!</h2>
+
+  <div style="background:#e8f6ec;padding:18px;border-radius:12px;margin:15px 0;text-align:center;">
+    <h3 style="color:#08753d;margin:0 0 8px;">YOUR REGISTRATION NUMBER</h3>
+    <div id="finalRegistrationId" style="font-size:28px;font-weight:bold;color:#08753d;">
+      Your Registration ID
+    </div>
+    <p style="color:#08753d;margin-bottom:0;">
+      Please save your Registration Number for future reference.<br>
+      कृपया भविष्य के लिए अपना रजिस्ट्रेशन नंबर सुरक्षित रखें।
+    </p>
+  </div>
+
+  <div class="status">
+    ⏳ PAYMENT / ADMIN APPROVAL PENDING
+  </div>
+
+  <p>
+    Your registration details have been received successfully.
+    Our management team will verify your payment and review your application.
+  </p>
+  <p>
+    आपका रजिस्ट्रेशन सफलतापूर्वक प्राप्त हो गया है।
+    हमारी मैनेजमेंट टीम आपके पेमेंट और आवेदन की जाँच करेगी।
+  </p>
+
+  <hr>
+
+  <h3>📋 Check Registration Status</h3>
+  <p>
+    Please check your Registration Status on this website every 1–2 hours
+    to know whether your registration has been approved or is still pending.
+  </p>
+  <p>
+    आपका रजिस्ट्रेशन अप्रूव हुआ है या अभी पेंडिंग है, यह जानने के लिए
+    कृपया हर 1–2 घंटे में इस वेबसाइट पर अपना Registration Status चेक करते रहें।
+  </p>
+
+  <h3 style="text-align:center;color:#08753d;">
+    Thank You for Registering with Sitamarhi Bigbash League!
+  </h3>
+  <p style="text-align:center;color:#08753d;">
+    सितामढ़ी बिगबैश लीग में रजिस्ट्रेशन करने के लिए धन्यवाद!
+  </p>
+  <h3 style="text-align:center;">🏏 BEST OF LUCK! 🏏</h3>
 </section>
+
 </div>
 </div>
 <!-- LEADERSHIP TEAM -->
@@ -693,7 +736,7 @@ async function submitRegistration() {
 
     if (error) throw error;
 
-    alert('Registration successful! Your Registration ID: ' + data[0].registration_id);
+    document.getElementById('finalRegistrationId').textContent = data[0].registration_id;
 
     go(7);
 
