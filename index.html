@@ -759,11 +759,16 @@ window.scrollTo(0,0);
     qr.src = 'https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/bigbash-payment-899.png';
     qr.alt = '899 Payment QR';
   }
-  else{
-    // Nepal QR baad mein add karenge
-    qr.removeAttribute('src');
-    qr.alt = 'Nepal Payment QR';
-  }
+  
+else if(v === '799'){
+  qr.src = 'https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/nepal-payment-799.png';
+  qr.alt = 'Nepal 799 Payment QR';
+}
+else if(v === '1450'){
+  qr.src = 'https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/nepal-payment-1450.png';
+  qr.alt = 'Nepal 1450 Payment QR';
+}
+
 }
 
 function checkPhoto(){
