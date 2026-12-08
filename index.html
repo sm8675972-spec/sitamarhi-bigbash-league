@@ -38,6 +38,72 @@ small{color:#657386}
 .status{padding:16px;border-radius:10px;background:#fff3d7;color:#8a5900;text-align:center;font-weight:bold}
 footer{text-align:center;color:#d7e6f6;padding:20px}
 @media(max-width:500px){.card{padding:16px}.wrap{padding:8px}}
+
+/* INDIA AND NEPAL REGISTRATION DESIGN */
+.country-group{
+  border:2px solid #c7dfd0;
+  border-radius:18px;
+  padding:14px;
+  margin:20px 0;
+  background:#f2fff5;
+}
+.country-group.nepal{
+  border-color:#ffd65b;
+  background:#fff9e8;
+}
+.country-title{
+  font-size:25px;
+  font-weight:900;
+  margin-bottom:12px;
+  color:#087b35;
+}
+.nepal .country-title{
+  color:#b51d16;
+}
+.country-heading{
+  font-size:19px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.country-plan{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border:2px solid #dce8df;
+  border-radius:14px;
+  padding:12px 16px;
+  margin:8px 0;
+  background:white;
+  cursor:pointer;
+}
+.country-plan.selected{
+  border-color:#078b35;
+  background:#e5ffe9;
+}
+.nepal .country-plan.selected{
+  border-color:#c51d16;
+  background:#fff5c9;
+}
+.country-plan input{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+}
+.country-plan .price{
+  font-size:27px;
+  font-weight:900;
+  color:#087b35;
+}
+.nepal .country-plan .price{
+  color:#b51d16;
+}
+.country-plan small{
+  display:block;
+  font-size:15px;
+  font-weight:bold;
+  color:#101d35;
+}
+ 
 </style>
 </head>
 <body>
@@ -325,19 +391,58 @@ header {
 <button class="secondary" onclick="go(1)">← Back</button><button class="primary" onclick="if(document.getElementById('agree').checked)go(3);else alert('कृपया नियम स्वीकार करें')">Continue →</button>
 </section>
 
+
 <!-- PLAN -->
 <section class="step" id="s3">
 <h2>Registration Option चुनें</h2>
-<label class="plan selected" id="p499">
-<input type="radio" name="plan" value="499" checked onchange="choosePlan()">
-<span class="price">₹499</span><br><b>With Trial Auction</b>
-</label>
-<label class="plan" id="p899">
-<input type="radio" name="plan" value="899" onchange="choosePlan()">
-<span class="price">₹899</span><br><b>Without Trial Direct Auction</b>
-</label>
+
+<!-- INDIA OPTIONS -->
+<div class="country-group">
+  <div class="country-title">🇮🇳 INDIA</div>
+
+  <label class="country-plan selected" id="p499">
+    <input type="radio" name="plan" value="499" checked onchange="choosePlan()">
+    <div>
+      <span class="price">₹499</span>
+      <small>With Trial Auction</small>
+    </div>
+  </label>
+
+  <label class="country-plan" id="p899">
+    <input type="radio" name="plan" value="899" onchange="choosePlan()">
+    <div>
+      <span class="price">₹899</span>
+      <small>Without Trial Direct Auction</small>
+    </div>
+  </label>
+</div>
+
+<!-- NEPAL OPTIONS -->
+<div class="country-group nepal">
+  <div class="country-title">🇳🇵 NEPAL</div>
+  <div class="country-heading">Nepal Player Registration Fee</div>
+
+  <label class="country-plan" id="p799">
+    <input type="radio" name="plan" value="799" onchange="choosePlan()">
+    <div>
+      <span class="price">₹799</span>
+      <small>With Trial Auction</small>
+    </div>
+  </label>
+
+  <label class="country-plan" id="p1450">
+    <input type="radio" name="plan" value="1450" onchange="choosePlan()">
+    <div>
+      <span class="price">₹1,450</span>
+      <small>Without Trial Direct Auction</small>
+    </div>
+  </label>
+</div>
+
 <button class="primary" onclick="go(4)">Continue →</button>
-<button class="secondary" onclick="go(2)">← Back</button></section>
+<button class="secondary" onclick="go(2)">← Back</button>
+</section>
+
 
 <!-- PLAYER DETAILS -->
 <section class="step" id="s4">
@@ -632,24 +737,35 @@ n===6?'Payment':
 current=n;
 window.scrollTo(0,0);
 }
-function choosePlan(){
+
+  function choosePlan(){
   let v = document.querySelector('input[name="plan"]:checked').value;
 
-  document.getElementById('p499').classList.toggle('selected',v==='499');
-  document.getElementById('p899').classList.toggle('selected',v==='899');
+  ['499','899','799','1450'].forEach(id => {
+    document.getElementById('p'+id).classList.toggle('selected', v === id);
+  });
 
-  document.getElementById('amount').textContent='₹'+v;
+  document.getElementById('amount').textContent =
+    Number(v).toLocaleString('en-IN');
 
   let qr = document.getElementById('paymentQR');
 
+  // India ke existing QR bilkul same rahenge
   if(v === '499'){
     qr.src = 'https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/bigbash-payment-499.png';
-    qr.alt = '₹499 Payment QR';
-  } else {
+    qr.alt = '499 Payment QR';
+  }
+  else if(v === '899'){
     qr.src = 'https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/bigbash-payment-899.png';
-    qr.alt = '₹899 Payment QR';
+    qr.alt = '899 Payment QR';
+  }
+  else{
+    // Nepal QR baad mein add karenge
+    qr.removeAttribute('src');
+    qr.alt = 'Nepal Payment QR';
   }
 }
+
 function checkPhoto(){
 let f=document.getElementById('photo').files[0];
 if(!f){alert('Please upload player photo');return}
