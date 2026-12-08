@@ -107,6 +107,72 @@ footer{text-align:center;color:#d7e6f6;padding:20px}
 </style>
 </head>
 <body>
+
+<!-- INDIA NEPAL WELCOME ANIMATION -->
+<div id="welcomeAnimation">
+  <div class="welcome-content">
+    <div class="welcome-flag">🇮🇳</div>
+    <h1>INDIA</h1>
+    <div class="handshake">🤝</div>
+    <div class="welcome-flag">🇳🇵</div>
+    <h1>NEPAL</h1>
+    <p>FRIENDSHIP FOREVER</p>
+  </div>
+</div>
+
+<style>
+#welcomeAnimation {
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:linear-gradient(135deg,#061b35,#075b4b);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  animation:welcomeOut 0.7s ease 3.3s forwards;
+}
+.welcome-content {
+  text-align:center;
+  animation:welcomeIn 0.8s ease;
+}
+.welcome-flag {
+  font-size:75px;
+  display:inline-block;
+  margin:10px;
+}
+.welcome-content h1 {
+  display:inline-block;
+  font-size:35px;
+  margin:10px;
+  color:#ffcf33;
+  font-weight:900;
+}
+.handshake {
+  font-size:65px;
+  display:inline-block;
+  animation:shakeHands 0.7s infinite alternate;
+}
+.welcome-content p {
+  font-size:20px;
+  font-weight:bold;
+  letter-spacing:3px;
+  color:white;
+}
+@keyframes shakeHands {
+  from {transform:rotate(-12deg) scale(1);}
+  to {transform:rotate(12deg) scale(1.2);}
+}
+@keyframes welcomeIn {
+  from {opacity:0;transform:scale(.5);}
+  to {opacity:1;transform:scale(1);}
+}
+@keyframes welcomeOut {
+  to {opacity:0;visibility:hidden;pointer-events:none;}
+}
+</style>
+<!-- END WELCOME ANIMATION -->
+  
 <header>
   <img class="header-gif"
 src="https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/amination2/Animated%20Cricket%20Swing%20Storyboard.gif"
