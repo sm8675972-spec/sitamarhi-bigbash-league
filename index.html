@@ -749,7 +749,8 @@ window.scrollTo(0,0);
     Number(v).toLocaleString('en-IN');
 
   let qr = document.getElementById('paymentQR');
-
+  qr.style.width = (v === '799' || v === '1450') ? '300px' : '220px';
+qr.style.maxWidth = '100%';
   // India ke existing QR bilkul same rahenge
   if(v === '499'){
     qr.src = 'https://amwfyxuwilfltvawshfd.supabase.co/storage/v1/object/public/payment-qr/bigbash-payment-499.png';
