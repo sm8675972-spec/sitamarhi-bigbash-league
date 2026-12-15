@@ -24,6 +24,12 @@ button{padding:9px 14px;border:0;border-radius:6px;background:green;color:white;
   <input id="adminEmail" type="email" placeholder="Admin Email" style="width:100%;padding:12px;margin:10px 0;box-sizing:border-box;">
   <label>Password</label>
   <input id="adminPassword" type="password" placeholder="Password" style="width:100%;padding:12px;margin:10px 0;box-sizing:border-box;">
+  
+<label style="display:flex;align-items:center;gap:8px;margin:12px 0;color:#333;">
+  <input type="checkbox" id="rememberMe" style="width:auto;margin:0;">
+  Remember Me / मुझे याद रखें
+</label>
+
   <button onclick="adminLogin()" style="width:100%;padding:12px;background:#075b45;color:white;border:0;border-radius:6px;">LOGIN</button>
   <p id="loginMessage"></p>
 </div>
@@ -231,6 +237,15 @@ async function adminLogin(){
   document.getElementById('loginMessage').textContent='Unauthorized Admin';
   return;
  }
+ 
+const remember = document.getElementById('rememberMe').checked;
+
+if (remember) {
+  localStorage.setItem('savedAdminEmail', email);
+} else {
+  localStorage.removeItem('savedAdminEmail');
+}
+ 
 
  document.getElementById('loginBox').style.display='none';
  document.querySelector('h1').style.display='block';
@@ -309,7 +324,16 @@ async function downloadAllPlayersPDF(){
     </html>
   `);
   win.document.close();
-}  
+} 
+
+// Remember Admin Email
+const savedAdminEmail = localStorage.getItem('savedAdminEmail');
+
+if (savedAdminEmail) {
+  document.getElementById('adminEmail').value = savedAdminEmail;
+  document.getElementById('rememberMe').checked = true;
+}
+  
 </script>
 </body>
 </html>
