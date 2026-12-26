@@ -709,7 +709,28 @@ const SUPABASE_KEY = "sb_publishable_WCsD157BzK-apDxA99iW6A_2IV1eek3";
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
-);
+  async function openRegistration(){
+  const {data,error}=await db
+    .from('website_settings')
+    .select('setting_value')
+    .eq('setting_name','registration_open')
+    .single();
+
+  if(error){
+    alert('Unable to check registration status. Please try again later.');
+    return;
+  }
+
+  if(data.setting_value==='true'){
+    go(2);
+  }else{
+    alert(
+      'Player Registration is temporarily closed. Thank you for your support!\n\n' +
+      'खिलाड़ियों का रजिस्ट्रेशन फिलहाल बंद है। आपके सहयोग के लिए धन्यवाद!\n\n' +
+      'खेलाडी दर्ता हाललाई बन्द गरिएको छ। तपाईंको सहयोगका लागि धन्यवाद!'
+    );
+  }
+}
   async function checkPlayerStatus(){
   const regId = document.getElementById('checkRegistrationId').value.trim().toUpperCase();
   const result = document.getElementById('registrationStatusResult');
