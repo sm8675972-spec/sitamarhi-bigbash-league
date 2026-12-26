@@ -725,12 +725,21 @@ const db = window.supabase.createClient(
   if(data.setting_value==='true'){
     go(2);
   }else{
-    alert(
-      'Player Registration is temporarily closed. Thank you for your support!\n\n' +
-      'खिलाड़ियों का रजिस्ट्रेशन फिलहाल बंद है। आपके सहयोग के लिए धन्यवाद!\n\n' +
-      'खेलाडी दर्ता हाललाई बन्द गरिएको छ। तपाईंको सहयोगका लागि धन्यवाद!'
-    );
-  }
+    
+const popup = document.createElement('div');
+popup.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;z-index:99999;padding:15px;';
+
+popup.innerHTML = `
+<div style="background:white;color:#222;padding:25px;border-radius:14px;max-width:450px;width:100%;text-align:center;box-shadow:0 5px 25px #000;">
+<p style="font-size:18px;font-weight:bold;">Player Registration is temporarily closed. Thank you for your support!</p>
+<p style="font-size:18px;font-weight:bold;">खिलाड़ियों का रजिस्ट्रेशन फिलहाल बंद है। आपके सहयोग के लिए धन्यवाद!</p>
+<p style="font-size:18px;font-weight:bold;">खेलाडी दर्ता हाललाई बन्द गरिएको छ। तपाईंको सहयोगका लागि धन्यवाद!</p>
+<button id="closeRegPopup" style="background:#087b35;color:white;padding:12px 30px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;">OK</button>
+</div>`;
+
+document.body.appendChild(popup);
+popup.querySelector('#closeRegPopup').onclick = () => popup.remove();
+}
 }
   async function checkPlayerStatus(){
   const regId = document.getElementById('checkRegistrationId').value.trim().toUpperCase();
