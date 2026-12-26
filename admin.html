@@ -37,6 +37,13 @@ button{padding:9px 14px;border:0;border-radius:6px;background:green;color:white;
 <h2>ADMIN PANEL - PLAYER REGISTRATION</h2>
 
 <div id="message">Loading players...</div>
+  <div id="registrationControl" style="display:none;margin:15px 0;text-align:center;background:white;color:#222;padding:15px;border-radius:8px;">
+  <h3>PLAYER REGISTRATION CONTROL</h3>
+  <p id="registrationStatus">Checking status...</p>
+  <button onclick="toggleRegistration()" id="registrationToggle">
+    Loading...
+  </button>
+</div>
 <div style="margin:15px 0;text-align:right;">
   <button onclick="downloadAllPlayersPDF()" style="background:#d4a017;color:white;padding:12px 20px;border:0;border-radius:6px;font-weight:bold;">
     Download All Players PDF
@@ -79,7 +86,48 @@ button{padding:9px 14px;border:0;border-radius:6px;background:green;color:white;
 const SUPABASE_URL = "https://amwfyxuwilfltvawshfd.supabase.co";
 const SUPABASE_KEY = "sb_publishable_WCsD157BzK-apDxA99iW6A_2IV1eek3";
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+async function loadRegistrationSetting(){
+  const {data,error}=await db
+    .from('website_settings')
+    .select('setting_value')
+    .eq('setting_name','registration_open')
+    .single();
 
+  if(error){
+    document.getElementById('registrationStatus').textContent='Status Error: '+error.message;
+    return;
+  }
+
+  const isOpen=data.setting_value==='true';
+  document.getElementById('registrationStatus').textContent=
+    isOpen?'Registration is ON':'Registration is OFF';
+
+  const btn=document.getElementById('registrationToggle');
+  btn.textContent=isOpen?'TURN REGISTRATION OFF':'TURN REGISTRATION ON';
+  btn.style.background=isOpen?'green':'red';
+}
+
+async function toggleRegistration(){
+  const {data}=await db
+    .from('website_settings')
+    .select('setting_value')
+    .eq('setting_name','registration_open')
+    .single();
+
+  const newValue=data.setting_value==='true'?'false':'true';
+
+  const {error}=await db
+    .from('website_settings')
+    .update({setting_value:newValue})
+    .eq('setting_name','registration_open');
+
+  if(error){
+    alert('Error: '+error.message);
+    return;
+  }
+
+  loadRegistrationSetting();
+}
 async function loadPlayers(){
  const {data,error}=await db.from('players').select('*').order('created_at',{ascending:true});
  if(error){
@@ -248,12 +296,13 @@ if (remember) {
  
 
  document.getElementById('loginBox').style.display='none';
+document.getElementById('registrationControl').style.display='block';
  document.querySelector('h1').style.display='block';
  document.querySelector('h2').style.display='block';
  document.getElementById('message').style.display='block';
  document.querySelector('table').style.display='table';
-
- loadPlayers();
+loadPlayers();
+loadRegistrationSetting();
 }
 async function downloadAllPlayersPDF(){
   const {data:players,error}=await db
