@@ -183,16 +183,22 @@ footer{text-align:center;color:#d7e6f6;padding:20px}
 </header>
 <style>
 @media (max-width: 600px) {
+  header {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    overflow: hidden;
+  }
+
   header img {
     display: block;
-    position: relative;
-    left: 0;
     width: 140% !important;
     max-width: none !important;
+    height: auto !important;
     max-height: 280px !important;
-    height: auto;
-    margin-left: -20% !important;
-    margin-right: -0% !important;
+    margin: 0 auto !important;
+    position: static !important;
+    transform: translateX(-14.3%) !important;
   }
 }
 </style>
