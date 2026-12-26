@@ -709,6 +709,7 @@ const SUPABASE_KEY = "sb_publishable_WCsD157BzK-apDxA99iW6A_2IV1eek3";
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
+  );
   async function openRegistration(){
   const {data,error}=await db
     .from('website_settings')
